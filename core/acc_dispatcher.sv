@@ -318,7 +318,8 @@ module acc_dispatcher
   always_comb begin : accelerator_commit
     acc_commit = 1'b0;
     if (!commit_instr_i[0].valid && commit_instr_i[0].fu == ACCEL) acc_commit = 1'b1;
-    if (commit_instr_i[0].valid && !commit_instr_i[1].valid && commit_instr_i[1].fu == ACCEL)
+    if (commit_instr_i[0].valid && commit_ack_i[0] && !commit_instr_i[1].valid &&
+        commit_instr_i[1].fu == ACCEL)
       acc_commit = 1'b1;
   end
 
